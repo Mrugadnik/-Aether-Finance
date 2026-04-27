@@ -1,0 +1,395 @@
+<!-- Plan Modals -->
+<div id="plan-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden items-center justify-center">
+    <div class="premium-glass rounded-3xl p-8 max-w-md mx-4 transform transition-all scale-95 opacity-0" id="plan-modal-content">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-xl">workspace_premium</span>
+            </div>
+            <div>
+                <h3 class="font-headline text-xl font-bold text-on-surface mb-2">Choose Your Plan</h3>
+                <p class="text-sm text-on-surface-variant" id="plan-modal-title">Select the perfect plan for your financial journey</p>
+            </div>
+        </div>
+        <div class="space-y-4 mb-6">
+            <div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant/20">
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="font-headline text-lg font-bold text-primary" id="plan-modal-name">Basic Plan</h4>
+                    <p class="text-2xl font-bold text-on-surface" id="plan-modal-price">₹299<span class="text-sm text-on-surface-variant">/month</span></p>
+                </div>
+                <ul class="space-y-3" id="plan-modal-features">
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-success text-sm">check_circle</span>
+                        <span class="text-sm text-on-surface">Portfolio tracking</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-success text-sm">check_circle</span>
+                        <span class="text-sm text-on-surface">Basic analytics</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-success text-sm">check_circle</span>
+                        <span class="text-sm text-on-surface">Email support</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="flex gap-4">
+            <button id="cancel-plan" class="flex-1 px-6 py-3 bg-surface-container-low text-on-surface-variant rounded-full text-sm font-bold hover:bg-surface-container-high transition-colors">Cancel</button>
+            <button id="confirm-plan" class="flex-1 px-6 py-3 bg-primary text-on-primary rounded-full text-sm font-bold hover:bg-primary/90 transition-colors">Choose Plan</button>
+        </div>
+    </div>
+</div>
+
+<div id="payment-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden items-center justify-center">
+    <div class="premium-glass rounded-3xl p-8 max-w-md mx-4 transform transition-all scale-95 opacity-0" id="payment-modal-content">
+        <div class="text-center mb-6">
+            <div class="w-16 h-16 rounded-full bg-primary/20 flex items-center justify-center mx-auto mb-4">
+                <span class="material-symbols-outlined text-primary text-2xl">payments</span>
+            </div>
+            <h3 class="font-headline text-xl font-bold text-on-surface mb-4">Processing Payment</h3>
+            <p class="text-sm text-on-surface-variant mb-6">Please wait while we process your subscription...</p>
+            <div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+                <div class="bg-primary h-full rounded-full transition-all duration-1000" id="payment-progress" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="success-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden items-center justify-center">
+    <div class="premium-glass rounded-3xl p-8 max-w-md mx-4 transform transition-all scale-95 opacity-0" id="success-modal-content">
+        <div class="text-center">
+            <div class="w-16 h-16 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-6">
+                <span class="material-symbols-outlined text-success text-2xl">check_circle</span>
+            </div>
+            <h3 class="font-headline text-xl font-bold text-on-surface mb-4">Subscription Successful!</h3>
+            <p class="text-sm text-on-surface-variant mb-6" id="success-message">Welcome to your new plan!</p>
+            <div class="bg-surface-container-low rounded-2xl p-4 mb-6">
+                <div class="flex justify-between items-center mb-2">
+                    <p class="text-sm text-on-surface-variant">Plan</p>
+                    <p class="text-sm font-bold text-primary" id="success-plan-name">Basic Plan</p>
+                </div>
+                <div class="flex justify-between items-center mb-2">
+                    <p class="text-sm text-on-surface-variant">Amount</p>
+                    <p class="text-sm font-bold text-on-surface" id="success-plan-price">₹299/month</p>
+                </div>
+                <div class="flex justify-between items-center">
+                    <p class="text-sm text-on-surface-variant">Next Billing</p>
+                    <p class="text-sm font-bold text-on-surface" id="success-next-billing">Dec 1, 2024</p>
+                </div>
+            </div>
+            <button id="get-started" class="w-full px-6 py-3 bg-primary text-on-primary rounded-full text-sm font-bold hover:bg-primary/90 transition-colors">Get Started</button>
+        </div>
+    </div>
+</div>
+
+<!-- Notification Dropdown -->
+<div id="notification-dropdown" class="fixed top-16 right-4 w-96 premium-glass rounded-2xl shadow-2xl z-[90] hidden overflow-hidden">
+    <div class="p-4 border-b border-outline-variant/20">
+        <div class="flex justify-between items-center">
+            <h3 class="font-headline text-lg font-bold text-on-surface">Notifications</h3>
+            <button id="mark-all-read" class="text-xs text-primary hover:text-primary/80 transition-colors">Mark all as read</button>
+        </div>
+    </div>
+    <div class="max-h-96 overflow-y-auto">
+        <!-- Notification Items -->
+        <div class="notification-item p-4 hover:bg-surface-container-low/50 transition-colors cursor-pointer border-b border-outline-variant/10" data-read="false">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-full bg-success/20 flex items-center justify-center flex-shrink-0">
+                    <span class="material-symbols-outlined text-success text-sm">trending_up</span>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-on-surface mb-1">Investment Alert</p>
+                    <p class="text-xs text-on-surface-variant">Your AAPL stock increased by 5.2% today!</p>
+                    <p class="text-xs text-on-surface-variant mt-1">2 hours ago</p>
+                </div>
+                <div class="w-2 h-2 bg-primary rounded-full flex-shrink-0 mt-2"></div>
+            </div>
+        </div>
+
+        <div class="notification-item p-4 hover:bg-surface-container-low/50 transition-colors cursor-pointer border-b border-outline-variant/10" data-read="false">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-full bg-tertiary/20 flex items-center justify-center flex-shrink-0">
+                    <span class="material-symbols-outlined text-tertiary text-sm">account_balance_wallet</span>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-on-surface mb-1">Budget Update</p>
+                    <p class="text-xs text-on-surface-variant">You've used 80% of your Food & Dining budget</p>
+                    <p class="text-xs text-on-surface-variant mt-1">5 hours ago</p>
+                </div>
+                <div class="w-2 h-2 bg-primary rounded-full flex-shrink-0 mt-2"></div>
+            </div>
+        </div>
+
+        <div class="notification-item p-4 hover:bg-surface-container-low/50 transition-colors cursor-pointer border-b border-outline-variant/10" data-read="false">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0">
+                    <span class="material-symbols-outlined text-secondary text-sm">payments</span>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-on-surface mb-1">Transaction Received</p>
+                    <p class="text-xs text-on-surface-variant">Salary deposit of ₹12,500 received</p>
+                    <p class="text-xs text-on-surface-variant mt-1">1 day ago</p>
+                </div>
+                <div class="w-2 h-2 bg-primary rounded-full flex-shrink-0 mt-2"></div>
+            </div>
+        </div>
+
+        <div class="notification-item p-4 hover:bg-surface-container-low/50 transition-colors cursor-pointer border-b border-outline-variant/10" data-read="true">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0">
+                    <span class="material-symbols-outlined text-primary text-sm">workspace_premium</span>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-on-surface mb-1">Plan Reminder</p>
+                    <p class="text-xs text-on-surface-variant">Your Premium plan renews in 3 days</p>
+                    <p class="text-xs text-on-surface-variant mt-1">2 days ago</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="notification-item p-4 hover:bg-surface-container-low/50 transition-colors cursor-pointer" data-read="true">
+            <div class="flex gap-3">
+                <div class="w-10 h-10 rounded-full bg-error/20 flex items-center justify-center flex-shrink-0">
+                    <span class="material-symbols-outlined text-error text-sm">warning</span>
+                </div>
+                <div class="flex-1">
+                    <p class="text-sm font-medium text-on-surface mb-1">Budget Alert</p>
+                    <p class="text-xs text-on-surface-variant">Shopping budget exceeded by ₹3,750</p>
+                    <p class="text-xs text-on-surface-variant mt-1">3 days ago</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="p-3 border-t border-outline-variant/20">
+        <button class="w-full text-center text-xs text-primary hover:text-primary/80 transition-colors">View all notifications</button>
+    </div>
+</div>
+
+<!-- Settings Dropdown -->
+<div id="settings-dropdown" class="fixed top-16 right-4 w-80 premium-glass rounded-2xl shadow-2xl z-[90] hidden overflow-hidden">
+    <div class="p-4 border-b border-outline-variant/20">
+        <h3 class="font-headline text-lg font-bold text-on-surface">Settings</h3>
+    </div>
+    <div class="py-2">
+        <!-- Profile Settings -->
+        <div class="px-4 py-3 hover:bg-surface-container-low/50 transition-colors cursor-pointer flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-sm">person</span>
+            </div>
+            <div class="flex-1">
+                <p class="text-sm font-medium text-on-surface">Profile Settings</p>
+                <p class="text-xs text-on-surface-variant">Manage your account information</p>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+        </div>
+
+        <!-- Preferences -->
+        <div class="px-4 py-3 hover:bg-surface-container-low/50 transition-colors cursor-pointer flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-secondary text-sm">palette</span>
+            </div>
+            <div class="flex-1">
+                <p class="text-sm font-medium text-on-surface">Preferences</p>
+                <p class="text-xs text-on-surface-variant">Theme, language, notifications</p>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+        </div>
+
+        <!-- Security -->
+        <div class="px-4 py-3 hover:bg-surface-container-low/50 transition-colors cursor-pointer flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-tertiary/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-tertiary text-sm">security</span>
+            </div>
+            <div class="flex-1">
+                <p class="text-sm font-medium text-on-surface">Security</p>
+                <p class="text-xs text-on-surface-variant">Password, 2FA, login settings</p>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+        </div>
+
+        <!-- Privacy -->
+        <div class="px-4 py-3 hover:bg-surface-container-low/50 transition-colors cursor-pointer flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-error/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-error text-sm">lock</span>
+            </div>
+            <div class="flex-1">
+                <p class="text-sm font-medium text-on-surface">Privacy</p>
+                <p class="text-xs text-on-surface-variant">Data sharing, privacy settings</p>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+        </div>
+
+        <!-- Help & Support -->
+        <div class="px-4 py-3 hover:bg-surface-container-low/50 transition-colors cursor-pointer flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-success/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-success text-sm">help</span>
+            </div>
+            <div class="flex-1">
+                <p class="text-sm font-medium text-on-surface">Help & Support</p>
+                <p class="text-xs text-on-surface-variant">FAQ, contact, documentation</p>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+        </div>
+
+        <!-- About -->
+        <div class="px-4 py-3 hover:bg-surface-container-low/50 transition-colors cursor-pointer flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-surface-container-highest/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-on-surface-variant text-sm">info</span>
+            </div>
+            <div class="flex-1">
+                <p class="text-sm font-medium text-on-surface">About</p>
+                <p class="text-xs text-on-surface-variant">Version 1.0.0 • Aether Finance</p>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-sm">chevron_right</span>
+        </div>
+    </div>
+    <div class="p-3 border-t border-outline-variant/20">
+        <button id="logout-from-settings" class="w-full px-4 py-2 bg-error/10 text-error rounded-xl text-sm font-medium hover:bg-error/20 transition-colors flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined text-sm">logout</span>
+            Logout
+        </button>
+    </div>
+</div>
+
+<!-- Profile Settings Modal -->
+<div id="profile-settings-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden items-center justify-center">
+    <div class="premium-glass rounded-3xl p-8 max-w-2xl mx-4 transform transition-all scale-95 opacity-0" id="profile-settings-modal-content">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-xl">person</span>
+            </div>
+            <div>
+                <h3 class="font-headline text-xl font-bold text-on-surface">Profile Settings</h3>
+                <p class="text-sm text-on-surface-variant">Manage your account information</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <!-- First Name -->
+            <div>
+                <label class="block text-sm font-medium text-on-surface mb-2">First Name</label>
+                <input type="text" id="profile-first-name" class="w-full px-4 py-2 bg-surface border border-outline-variant/20 rounded-xl text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" value="John" />
+            </div>
+
+            <!-- Last Name -->
+            <div>
+                <label class="block text-sm font-medium text-on-surface mb-2">Last Name</label>
+                <input type="text" id="profile-last-name" class="w-full px-4 py-2 bg-surface border border-outline-variant/20 rounded-xl text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" value="Doe" />
+            </div>
+
+            <!-- Email -->
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-on-surface mb-2">Email Address</label>
+                <input type="email" id="profile-email" class="w-full px-4 py-2 bg-surface border border-outline-variant/20 rounded-xl text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" value="demo@aetherfinance.com" />
+            </div>
+
+            <!-- Phone -->
+            <div>
+                <label class="block text-sm font-medium text-on-surface mb-2">Phone Number</label>
+                <input type="tel" id="profile-phone" class="w-full px-4 py-2 bg-surface border border-outline-variant/20 rounded-xl text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" value="+91 98765 43210" />
+            </div>
+
+            <!-- Location -->
+            <div>
+                <label class="block text-sm font-medium text-on-surface mb-2">Location</label>
+                <input type="text" id="profile-location" class="w-full px-4 py-2 bg-surface border border-outline-variant/20 rounded-xl text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" value="Mumbai, India" />
+            </div>
+
+            <!-- Bio -->
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-on-surface mb-2">Bio</label>
+                <textarea id="profile-bio" class="w-full px-4 py-2 bg-surface border border-outline-variant/20 rounded-xl text-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary resize-none" rows="3">Passionate about financial management and wealth building.</textarea>
+            </div>
+        </div>
+
+        <div class="flex gap-4">
+            <button id="cancel-profile-settings" class="flex-1 px-6 py-3 bg-surface-container-low text-on-surface-variant rounded-full text-sm font-bold hover:bg-surface-container-high transition-colors">Cancel</button>
+            <button id="save-profile-settings" class="flex-1 px-6 py-3 bg-primary text-on-primary rounded-full text-sm font-bold hover:bg-primary/90 transition-colors">Save Changes</button>
+        </div>
+    </div>
+</div>
+
+<!-- About Founder Modal -->
+<div id="about-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] hidden items-center justify-center">
+    <div class="premium-glass rounded-3xl p-8 max-w-4xl mx-4 transform transition-all scale-95 opacity-0" id="about-modal-content">
+        <div class="flex items-center gap-4 mb-6">
+            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center">
+                <span class="material-symbols-outlined text-primary text-xl">info</span>
+            </div>
+            <div>
+                <h3 class="font-headline text-xl font-bold text-on-surface">About Aether Finance</h3>
+                <p class="text-sm text-on-surface-variant">Meet the founder behind the vision</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Founder Image -->
+            <div class="flex flex-col items-center justify-center">
+                <div class="relative">
+                    <div class="w-48 h-48 rounded-full overflow-hidden border-4 border-primary/30 shadow-2xl">
+                        <div class="w-full h-full bg-gradient-to-br from-primary via-secondary to-tertiary flex items-center justify-center">
+                            <span class="material-symbols-outlined text-white text-6xl">person</span>
+                        </div>
+                    </div>
+                    <div class="absolute -inset-2 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-full blur-xl animate-pulse"></div>
+                </div>
+
+                <!-- Social Icons -->
+                <div class="flex gap-4 mt-6">
+                    <a href="#" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center hover:bg-primary/20 transition-colors">
+                        <span class="material-symbols-outlined text-sm">link</span>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center hover:bg-primary/20 transition-colors">
+                        <span class="material-symbols-outlined text-sm">code</span>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-surface-container-low flex items-center justify-center hover:bg-primary/20 transition-colors">
+                        <span class="material-symbols-outlined text-sm">mail</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Founder Info -->
+            <div class="space-y-6">
+                <div>
+                    <h2 class="font-headline text-3xl font-bold text-primary mb-2">Mrugadni Kamble</h2>
+                    <p class="text-lg text-secondary font-medium mb-4">Founder of Aether Finance</p>
+                    <p class="text-sm text-on-surface-variant mb-4">2nd Year B.Tech Student passionate about technology, finance, and innovation</p>
+                </div>
+
+                <div class="space-y-4">
+                    <p class="text-on-surface leading-relaxed">
+                        Mrugadni Kamble is the founder of Aether Finance, a next-generation wealth management platform focused on simplifying finance through technology. As a second-year B.Tech student, he is driven by curiosity and a strong passion for building intelligent, user-centric solutions that redefine how people interact with money.
+                    </p>
+                </div>
+
+                <!-- Vision Tagline -->
+                <div class="bg-gradient-to-r from-primary/10 to-secondary/10 rounded-2xl p-6 border border-primary/20">
+                    <p class="text-primary font-bold text-lg mb-2">Vision</p>
+                    <p class="text-on-surface italic">"Building the future of intelligent finance."</p>
+                </div>
+
+                <!-- Key Stats -->
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-primary">2+</p>
+                        <p class="text-xs text-on-surface-variant">Years Experience</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-secondary">B.Tech</p>
+                        <p class="text-xs text-on-surface-variant">Education</p>
+                    </div>
+                    <div class="text-center">
+                        <p class="text-2xl font-bold text-tertiary">100%</p>
+                        <p class="text-xs text-on-surface-variant">Dedication</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-8 pt-6 border-t border-outline-variant/20">
+            <div class="flex justify-between items-center">
+                <p class="text-sm text-on-surface-variant">Version 1.0.0 • Aether Finance © 2024</p>
+                <button id="close-about" class="px-6 py-2 bg-primary text-on-primary rounded-full text-sm font-bold hover:bg-primary/90 transition-colors">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

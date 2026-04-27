@@ -1,0 +1,430 @@
+import React, { useState } from 'react';
+import Button from '../components/UI/Button';
+import { useAuth } from '../hooks/useAuth';
+import { useTheme } from '../hooks/useTheme';
+
+// Custom hook for Settings page state management
+const useSettings = () => {
+  const [showAddBudgetModal, setShowAddBudgetModal] = useState(false);
+  const [newBudgetData, setNewBudgetData] = useState({
+    title: '',
+    description: '',
+    monthly_limit: '',
+    category_icon: 'school'
+  });
+
+  return {
+    showAddBudgetModal,
+    setShowAddBudgetModal,
+    newBudgetData,
+    setNewBudgetData
+  };
+};
+
+const Settings: React.FC = () => {
+  const { user, updateProfile } = useAuth();
+  const { isDark, toggleTheme } = useTheme();
+  const [activeTab, setActiveTab] = useState('profile');
+  const [formData, setFormData] = useState({
+    first_name: user?.first_name || '',
+    last_name: user?.last_name || '',
+    phone: user?.phone || '',
+    email: user?.email || ''
+  });
+  const [loading, setLoading] = useState(false);
+  const { showAddBudgetModal, setShowAddBudgetModal, newBudgetData, setNewBudgetData } = useSettings();
+
+  const handleProfileUpdate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    
+    try {
+      await updateProfile(formData);
+      // Show success message
+    } catch (error: any) {
+      // Show error message
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleAddBudgetSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    try {
+      // Here you would integrate with your API
+      console.log('New budget data:', newBudgetData);
+      alert('Budget created successfully!');
+      setShowAddBudgetModal(false);
+      setNewBudgetData({
+        title: '',
+        description: '',
+        monthly_limit: '',
+        category_icon: 'school'
+      });
+    } catch (error) {
+      console.error('Error creating budget:', error);
+      alert('Failed to create budget. Please try again.');
+    }
+  };
+
+  const tabs = [
+    { id: 'profile', label: 'Profile', icon: 'person' },
+    { id: 'security', label: 'Security', icon: 'security' },
+    { id: 'notifications', label: 'Notifications', icon: 'notifications' },
+    { id: 'appearance', label: 'Appearance', icon: 'palette' },
+    { id: 'budgets', label: 'Budgets', icon: 'account_balance_wallet' }
+  ];
+
+  return (
+    <div className="space-y-6">
+      {/* Header */}
+      <div>
+        <h1 className="font-headline text-3xl font-bold mb-2">Settings</h1>
+        <p className="text-on-surface-variant">Manage your account settings and preferences</p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
+        {/* Sidebar */}
+        <div className="lg:col-span-1">
+          <div className="bg-surface-container rounded-2xl p-4">
+            <nav className="space-y-2">
+              {tabs.map((tab) => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all ${
+                    activeTab === tab.id
+                      ? 'bg-primary text-on-primary'
+                      : 'hover:bg-surface-container-lowest text-on-surface-variant'
+                  }`}
+                >
+                  <span className="material-symbols-outlined">{tab.icon}</span>
+                  <span className="text-sm font-medium">{tab.label}</span>
+                </button>
+              ))}
+            </nav>
+          </div>
+        </div>
+
+        {/* Content */}
+        <div className="lg:col-span-3">
+          {activeTab === 'profile' && (
+            <div className="bg-surface-container rounded-2xl p-8">
+              <h2 className="font-headline text-xl font-bold mb-6">Profile Information</h2>
+              <form onSubmit={handleProfileUpdate} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label htmlFor="first_name" className="block text-sm font-medium text-on-surface mb-2">
+                      First Name
+                    </label>
+                    <input
+                      id="first_name"
+                      name="first_name"
+                      type="text"
+                      value={formData.first_name}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-2xl focus:ring-2 focus:ring-primary/50 focus:border-primary text-on-surface"
+                    />
+                  </div>
+                  <div>
+                    <label htmlFor="last_name" className="block text-sm font-medium text-on-surface mb-2">
+                      Last Name
+                    </label>
+                    <input
+                      id="last_name"
+                      name="last_name"
+                      type="text"
+                      value={formData.last_name}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-2xl focus:ring-2 focus:ring-primary/50 focus:border-primary text-on-surface"
+                    />
+                  </div>
+                </div>
+
+                <div>
+                  <label htmlFor="email" className="block text-sm font-medium text-on-surface mb-2">
+                    Email Address
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-2xl focus:ring-2 focus:ring-primary/50 focus:border-primary text-on-surface"
+                    disabled
+                  />
+                  <p className="text-xs text-on-surface-variant mt-1">Email cannot be changed</p>
+                </div>
+
+                <div>
+                  <label htmlFor="phone" className="block text-sm font-medium text-on-surface mb-2">
+                    Phone Number
+                  </label>
+                  <input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-2xl focus:ring-2 focus:ring-primary/50 focus:border-primary text-on-surface"
+                    placeholder="+91 98765 43210"
+                  />
+                </div>
+
+                <Button
+                  type="submit"
+                  variant="primary"
+                  loading={loading}
+                  disabled={loading}
+                >
+                  {loading ? 'Updating...' : 'Update Profile'}
+                </Button>
+              </form>
+            </div>
+          )}
+
+          {activeTab === 'appearance' && (
+            <div className="bg-surface-container rounded-2xl p-8">
+              <h2 className="font-headline text-xl font-bold mb-6">Appearance</h2>
+              <div className="space-y-6">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-medium text-on-surface mb-1">Theme</h3>
+                    <p className="text-sm text-on-surface-variant">Choose your preferred theme</p>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <button
+                      onClick={() => !isDark && toggleTheme()}
+                      className={`px-4 py-2 rounded-xl border-2 transition-all ${
+                        !isDark
+                          ? 'bg-primary text-on-primary border-primary'
+                          : 'bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:border-primary'
+                      }`}
+                    >
+                      <span className="material-symbols-outlined mr-2">light_mode</span>
+                      Light
+                    </button>
+                    <button
+                      onClick={() => isDark && toggleTheme()}
+                      className={`px-4 py-2 rounded-xl border-2 transition-all ${
+                        isDark
+                          ? 'bg-primary text-on-primary border-primary'
+                          : 'bg-surface-container-lowest border-outline-variant text-on-surface-variant hover:border-primary'
+                      }`}
+                    >
+                      <span className="material-symbols-outlined mr-2">dark_mode</span>
+                      Dark
+                    </button>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-medium text-on-surface mb-1">Budget Management</h3>
+                    <p className="text-sm text-on-surface-variant">Create and manage budget categories</p>
+                  </div>
+                  <button
+                    onClick={() => setShowAddBudgetModal(true)}
+                    className="px-4 py-2 bg-primary text-on-primary rounded-xl border-2 transition-all"
+                  >
+                    <span className="material-symbols-outlined mr-2">add</span>
+                    Add New Budget
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+          {activeTab === 'budgets' && <AddBudgetModal />}
+        </div>
+
+          {activeTab === 'security' && (
+            <div className="bg-surface-container rounded-2xl p-8">
+              <h2 className="font-headline text-xl font-bold mb-6">Security</h2>
+              <div className="space-y-6">
+                <div>
+                  <h3 className="font-medium text-on-surface mb-4">Change Password</h3>
+                  <div className="space-y-4">
+                    <div>
+                      <label className="block text-sm text-on-surface-variant mb-2">Current Password</label>
+                      <input
+                        type="password"
+                        className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-2xl focus:ring-2 focus:ring-primary/50 focus:border-primary text-on-surface"
+                        placeholder="Enter current password"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm text-on-surface-variant mb-2">New Password</label>
+                      <input
+                        type="password"
+                        className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-2xl focus:ring-2 focus:ring-primary/50 focus:border-primary text-on-surface"
+                        placeholder="Enter new password"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm text-on-surface-variant mb-2">Confirm New Password</label>
+                      <input
+                        type="password"
+                        className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-2xl focus:ring-2 focus:ring-primary/50 focus:border-primary text-on-surface"
+                        placeholder="Confirm new password"
+                      />
+                    </div>
+                  </div>
+                  <Button variant="primary">Update Password</Button>
+                </div>
+
+                <div>
+                  <h3 className="font-medium text-on-surface mb-4">Two-Factor Authentication</h3>
+                  <div className="flex items-center justify-between p-4 bg-surface-container-lowest rounded-2xl">
+                    <div>
+                      <p className="text-sm text-on-surface-variant">Add an extra layer of security</p>
+                    </div>
+                    <Button variant="outline" size="sm">Enable 2FA</Button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {activeTab === 'notifications' && (
+            <div className="bg-surface-container rounded-2xl p-8">
+              <h2 className="font-headline text-xl font-bold mb-6">Notifications</h2>
+              <div className="space-y-6">
+                {[
+                  { label: 'Email Notifications', description: 'Receive updates via email' },
+                  { label: 'Push Notifications', description: 'Receive push notifications on mobile' },
+                  { label: 'Budget Alerts', description: 'Alert when budget limits are reached' },
+                  { label: 'Transaction Alerts', description: 'Alert for large transactions' },
+                  { label: 'Monthly Reports', description: 'Receive monthly financial summaries' }
+                ].map((notification, index) => (
+                  <div key={index} className="flex items-center justify-between p-4 bg-surface-container-lowest rounded-2xl">
+                    <div>
+                      <h4 className="font-medium text-on-surface mb-1">{notification.label}</h4>
+                      <p className="text-sm text-on-surface-variant">{notification.description}</p>
+                    </div>
+                    <label className="relative inline-flex items-center cursor-pointer">
+                      <input type="checkbox" className="sr-only peer" defaultChecked={index < 3} />
+                      <div className="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[&apos;&apos;] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+                    </label>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+// Add Budget Modal Component
+const AddBudgetModal: React.FC = () => {
+  const { newBudgetData, setNewBudgetData, showAddBudgetModal, setShowAddBudgetModal } = useSettings();
+
+  const handleModalClose = () => {
+    setShowAddBudgetModal(false);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Here you would integrate with your API
+    console.log('Creating budget:', newBudgetData);
+    alert('Budget created successfully!');
+    handleModalClose();
+  };
+
+  if (!showAddBudgetModal) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <div className="bg-surface-container rounded-3xl p-8 max-w-md w-full">
+        <div className="flex justify-between items-start mb-6">
+          <div>
+            <h3 className="font-headline text-xl font-bold">Add New Budget</h3>
+            <p className="text-sm text-on-surface-variant">Create a new budget category</p>
+          </div>
+          <button 
+            onClick={handleModalClose}
+            className="text-on-surface-variant hover:text-on-surface"
+          >
+            <span className="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div>
+            <label className="block text-sm font-medium text-on-surface mb-2">
+              Category Name
+            </label>
+            <input 
+              type="text"
+              value={newBudgetData.title}
+              onChange={(e) => setNewBudgetData({...newBudgetData, title: e.target.value})}
+              className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-2xl focus:ring-2 focus:ring-primary/50 focus:border-primary text-on-surface"
+              placeholder="e.g., Education, Travel"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-on-surface mb-2">
+              Monthly Limit (₹)
+            </label>
+            <input 
+              type="number"
+              value={newBudgetData.monthly_limit}
+              onChange={(e) => setNewBudgetData({...newBudgetData, monthly_limit: e.target.value})}
+              className="w-full px-4 py-3 bg-surface-container-lowest border border-outline-variant rounded-2xl focus:ring-2 focus:ring-primary/50 focus:border-primary text-on-surface"
+              placeholder="5000"
+              required
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-on-surface mb-2">
+              Category Icon
+            </label>
+            <div className="grid grid-cols-6 gap-2">
+              {['school', 'flight', 'pets', 'fitness_center', 'gift', 'more_horiz'].map((icon) => (
+                <button
+                  key={icon}
+                  type="button"
+                  onClick={() => setNewBudgetData({...newBudgetData, category_icon: icon})}
+                  className={`w-10 h-10 rounded-lg bg-surface-container-lowest hover:bg-primary hover:text-on-primary flex items-center justify-center ${
+                    newBudgetData.category_icon === icon ? 'bg-primary text-on-primary' : ''
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-sm">{icon}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex gap-3">
+            <Button 
+              variant="outline"
+              onClick={handleModalClose}
+            >
+              Cancel
+            </Button>
+            <Button 
+              variant="primary"
+              type="submit"
+            >
+              Create Budget
+            </Button>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+export default Settings;

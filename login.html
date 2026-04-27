@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Aether Finance | Login</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#171f33",
+                        "inverse-primary": "#8433c4",
+                        "tertiary-fixed": "#ffd9e0",
+                        "on-surface-variant": "#d0c2d5",
+                        "inverse-on-surface": "#283044",
+                        "surface-container-low": "#131b2e",
+                        "surface-tint": "#e0b6ff",
+                        "tertiary-container": "#e5006d",
+                        "surface-container-high": "#222a3d",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-fixed-variant": "#6a0baa",
+                        "primary": "#e0b6ff",
+                        "primary-fixed-dim": "#e0b6ff",
+                        "on-tertiary-fixed-variant": "#8f0041",
+                        "secondary": "#a2e7ff",
+                        "background": "#0b1326",
+                        "on-primary-fixed": "#2e004e",
+                        "on-secondary-fixed": "#001f27",
+                        "on-tertiary-fixed": "#3f0019",
+                        "surface-variant": "#2d3449",
+                        "surface-dim": "#0b1326",
+                        "primary-container": "#9d4edd",
+                        "secondary-fixed": "#b4ebff",
+                        "on-secondary-fixed-variant": "#004e5f",
+                        "outline-variant": "#4d4353",
+                        "on-primary": "#4c007d",
+                        "tertiary": "#ffb1c3",
+                        "primary-fixed": "#f2daff",
+                        "outline": "#998d9e",
+                        "error": "#ffb4ab",
+                        "on-primary-container": "#fffdff",
+                        "surface-container-highest": "#2d3449",
+                        "secondary-fixed-dim": "#3cd7ff",
+                        "surface-container-lowest": "#060e20",
+                        "error-container": "#93000a",
+                        "secondary-container": "#00d2fd",
+                        "on-tertiary-container": "#fffdff",
+                        "surface-bright": "#31394d",
+                        "surface": "#0b1326",
+                        "inverse-surface": "#dae2fd",
+                        "on-tertiary": "#66002c",
+                        "tertiary-fixed-dim": "#ffb1c3",
+                        "on-surface": "#dae2fd",
+                        "on-secondary": "#003642",
+                        "on-error": "#690005",
+                        "on-background": "#dae2fd",
+                        "on-secondary-container": "#005669"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Space Grotesk"],
+                        "body": ["Manrope"],
+                        "label": ["Manrope"]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body { font-family: 'Manrope', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Space Grotesk', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Premium Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(224, 182, 255, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(224, 182, 255, 0.6); }
+        }
+        @keyframes slide-in {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .float-animation { animation: float 3s ease-in-out infinite; }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+        .slide-in { animation: slide-in 0.5s ease-out; }
+        
+        /* Premium Glass Effects */
+        .premium-glass {
+            background: linear-gradient(135deg, rgba(45, 52, 73, 0.6), rgba(23, 31, 51, 0.8));
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Background Animation */
+        .animated-bg {
+            background: linear-gradient(-45deg, #0b1326, #171f33, #2d3449, #131b2e);
+            background-size: 400% 400%;
+            animation: gradient 15s ease infinite;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background animated-bg min-h-screen flex items-center justify-center p-6">
+    <!-- Background Elements -->
+    <div class="absolute inset-0 overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-primary/10 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/4 float-animation"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary/10 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/4 float-animation"></div>
+    </div>
+
+    <!-- Login Container -->
+    <div class="relative z-10 w-full max-w-md">
+        <!-- Logo Section -->
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 rounded-xl bg-primary-container flex items-center justify-center mx-auto mb-4 pulse-glow">
+                <span class="material-symbols-outlined text-on-primary-container text-2xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+            </div>
+            <h1 class="font-black text-3xl font-headline text-primary mb-2">Aether Finance</h1>
+            <p class="text-on-surface-variant">Premium Wealth Management</p>
+        </div>
+
+        <!-- Login Form -->
+        <div class="premium-glass rounded-3xl p-8 hover-lift">
+            <h2 class="font-headline text-2xl font-bold text-on-surface mb-6">Welcome Back</h2>
+            <p class="text-sm text-on-surface-variant mb-8">Sign in to access your financial dashboard</p>
+            
+            <form id="login-form" class="space-y-6">
+                <!-- Email Field -->
+                <div>
+                    <label for="email" class="block text-sm font-medium text-on-surface-variant mb-2">Email Address</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">email</span>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required
+                            placeholder="Enter your email"
+                            class="w-full bg-surface-container-low border border-outline-variant/20 rounded-xl py-3 pl-12 pr-4 text-sm focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all placeholder:text-on-surface-variant/50"
+                        >
+                    </div>
+                </div>
+
+                <!-- Password Field -->
+                <div>
+                    <label for="password" class="block text-sm font-medium text-on-surface-variant mb-2">Password</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">lock</span>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            required
+                            placeholder="Enter your password"
+                            class="w-full bg-surface-container-low border border-outline-variant/20 rounded-xl py-3 pl-12 pr-12 text-sm focus:ring-2 focus:ring-primary/50 focus:border-primary transition-all placeholder:text-on-surface-variant/50"
+                        >
+                        <button type="button" id="toggle-password" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant hover:text-on-surface">
+                            <span class="material-symbols-outlined text-lg">visibility</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me & Forgot Password -->
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="remember" class="w-4 h-4 rounded border-outline-variant text-primary focus:ring-primary/50">
+                        <span class="text-sm text-on-surface-variant">Remember me</span>
+                    </label>
+                    <a href="#" class="text-sm text-primary hover:underline">Forgot password?</a>
+                </div>
+
+                <!-- Login Button -->
+                <button 
+                    type="submit" 
+                    class="w-full bg-gradient-to-r from-primary to-primary-container text-on-primary rounded-xl py-3 font-bold hover:from-primary/90 hover:to-primary-container/90 transition-all duration-200 hover-lift flex items-center justify-center gap-2"
+                >
+                    <span>Sign In</span>
+                    <span class="material-symbols-outlined">arrow_forward</span>
+                </button>
+
+                <!-- Demo Credentials -->
+                <div class="bg-surface-container-low rounded-xl p-4">
+                    <p class="text-xs font-medium text-on-surface-variant mb-2">Demo Credentials:</p>
+                    <div class="space-y-1">
+                        <p class="text-xs text-on-surface-variant">
+                            <span class="font-medium">Email:</span> 
+                            <code class="bg-primary/10 px-2 py-1 rounded text-primary">demo@aetherfinance.com</code>
+                        </p>
+                        <p class="text-xs text-on-surface-variant">
+                            <span class="font-medium">Password:</span> 
+                            <code class="bg-primary/10 px-2 py-1 rounded text-primary">Demo@123456</code>
+                        </p>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-8">
+            <p class="text-xs text-on-surface-variant">
+                Don't have an account? 
+                <a href="#" class="text-primary hover:underline font-medium">Contact Support</a>
+            </p>
+            <p class="text-[10px] text-on-surface-variant/60 mt-4">
+                © 2024 Aether Wealth Management System
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        const togglePassword = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password');
+        
+        togglePassword.addEventListener('click', function() {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            // Update icon
+            const icon = this.querySelector('span');
+            icon.textContent = type === 'password' ? 'visibility' : 'visibility_off';
+        });
+
+        // Handle login form submission
+        const loginForm = document.getElementById('login-form');
+        
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value.trim();
+            
+            console.log('Login attempt:', { email, password }); // Debug log
+            
+            // Demo credentials validation - more flexible
+            if ((email === 'demo@aetherfinance.com' || email.toLowerCase() === 'demo@aetherfinance.com') && 
+                (password === 'Demo@123456' || password === 'Demo@123456')) {
+                
+                console.log('Login successful!'); // Debug log
+                
+                // Show success message
+                const successMessage = document.createElement('div');
+                successMessage.className = 'fixed inset-0 bg-black/50 backdrop-blur-sm z-[100] flex items-center justify-center';
+                successMessage.innerHTML = `
+                    <div class="premium-glass rounded-3xl p-8 max-w-sm mx-4 text-center">
+                        <div class="w-16 h-16 rounded-full bg-success/20 flex items-center justify-center mx-auto mb-4">
+                            <span class="material-symbols-outlined text-success text-2xl">check_circle</span>
+                        </div>
+                        <h3 class="font-headline text-xl font-bold text-on-surface mb-2">Login Successful!</h3>
+                        <p class="text-sm text-on-surface-variant mb-6">Redirecting to your dashboard...</p>
+                        <div class="w-full bg-surface-container-highest rounded-full h-2 overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-primary to-primary-container rounded-full loading-shimmer"></div>
+                        </div>
+                    </div>
+                `;
+                document.body.appendChild(successMessage);
+                
+                // Redirect to dashboard after 2 seconds
+                setTimeout(() => {
+                    console.log('Redirecting to dashboard...'); // Debug log
+                    window.location.href = 'index.html';
+                }, 2000);
+                
+            } else {
+                console.log('Login failed!'); // Debug log
+                
+                // Show error message
+                const errorMessage = document.createElement('div');
+                errorMessage.className = 'fixed top-4 right-4 bg-error-container text-on-error-container px-4 py-3 rounded-xl shadow-lg z-[100] slide-in';
+                errorMessage.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm">error</span>
+                        <span class="text-sm font-medium">Invalid credentials. Use demo@aetherfinance.com / Demo@123456</span>
+                    </div>
+                `;
+                document.body.appendChild(errorMessage);
+                
+                // Remove error message after 3 seconds
+                setTimeout(() => {
+                    errorMessage.remove();
+                }, 3000);
+            }
+        });
+
+        // Auto-fill demo credentials for easier testing
+        window.addEventListener('load', function() {
+            document.getElementById('email').value = 'demo@aetherfinance.com';
+            document.getElementById('password').value = 'Demo@123456';
+        });
+    </script>
+</body>
+</html>

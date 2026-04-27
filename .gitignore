@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+client/node_modules/
+__pycache__/
+*.pyc
+
+# Environment
+.env
+.env.local
+
+# Database (will be created on server)
+finance.db
+
+# Build artifacts
+*.zip
+finacemrugadni_extracted/
+finacemrugadni/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

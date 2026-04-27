@@ -1,0 +1,110 @@
+<!-- Navigation Components -->
+
+<!-- Desktop Sidebar Navigation -->
+<nav class="w-64 h-screen bg-surface border-r border-outline-variant/20 flex flex-col fixed top-0 left-0 z-50 sidebar-fix">
+    <!-- Logo Section -->
+    <div class="p-6 border-b border-outline-variant/20">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary p-1 flex items-center justify-center">
+                <span class="material-symbols-outlined text-white text-xl">account_balance</span>
+            </div>
+            <h1 class="font-black text-2xl tracking-tighter text-violet-600 dark:text-violet-400 font-headline">Aether Finance</h1>
+        </div>
+    </div>
+
+    <!-- Navigation Items -->
+    <div class="flex-1 overflow-y-auto hide-scrollbar custom-scrollbar">
+        <div class="p-4 space-y-2">
+            <!-- Overview -->
+            <a class="nav-item flex items-center gap-4 px-4 py-4 bg-white dark:bg-slate-900 text-violet-600 dark:text-violet-400 rounded-full shadow-sm hover:translate-x-1 transition-all duration-200" data-page="overview" href="#">
+                <span class="material-symbols-outlined">dashboard</span>
+                <span class="text-sm font-medium">Overview</span>
+            </a>
+
+            <!-- Transactions -->
+            <a class="nav-item flex items-center gap-4 px-4 py-4 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors" data-page="transactions" href="#">
+                <span class="material-symbols-outlined">receipt_long</span>
+                <span class="text-sm font-medium">Transactions</span>
+            </a>
+
+            <!-- Budgets -->
+            <a class="nav-item flex items-center gap-4 px-4 py-4 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors" data-page="budgets" href="#">
+                <span class="material-symbols-outlined">account_balance_wallet</span>
+                <span class="text-sm font-medium">Budgets</span>
+            </a>
+
+            <!-- Investments -->
+            <a class="nav-item flex items-center gap-4 px-4 py-4 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors" data-page="investments" href="#">
+                <span class="material-symbols-outlined">show_chart</span>
+                <span class="text-sm font-medium">Investments</span>
+            </a>
+
+            <!-- Plans -->
+            <a class="nav-item flex items-center gap-4 px-4 py-4 bg-white dark:bg-slate-900 text-violet-600 dark:text-violet-400 rounded-full shadow-sm hover:translate-x-1 transition-all duration-200" data-page="plans" href="#">
+                <span class="material-symbols-outlined">workspace_premium</span>
+                <span class="text-sm font-medium">Plans</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- User Profile Section -->
+    <div class="p-6 border-t border-outline-variant/20">
+        <div class="flex items-center gap-4">
+            <div class="flex-1">
+                <p class="text-sm font-medium text-on-surface-variant">Welcome back,</p>
+                <p class="text-sm font-bold text-on-surface">Mrugadni Kamble</p>
+            </div>
+            <div class="w-9 h-9 rounded-full overflow-hidden border-2 border-primary/20">
+                <img class="w-full h-full object-cover" data-alt="close-up of a stylish young man with glasses smiling in high-end urban setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB97XbdwqwtUUc2mXgYPgEwMYgEihkfpDf9FnmpflhBUFtZwnATDzBRcKVZnsbTBvzyNgQue6SuLWE5La0hqe6hmmn6iITLrqmA5mn_Fa0N8wutMzL5SmRyo6VaF_kpeHPw81xLhCC1FX7NtNWyadD-owiN1-pp5CJL4FIqpKShsGdWpL0M44_sylJoK-OhPQYBUpVANTOUb3C7cZF5NahruGaw67OP751Ymnr5n4VmOjnN-hrv2Oa5xZ8_sOp9rEl61EHTSYzzwoms"/>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!-- Mobile Navigation -->
+<nav id="mobile-menu" class="fixed top-0 left-0 right-0 bg-surface border-b border-outline-variant/20 z-40 hidden">
+    <div class="flex items-center justify-between p-4">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-secondary p-1 flex items-center justify-center">
+                <span class="material-symbols-outlined text-white text-xl">account_balance</span>
+            </div>
+            <h1 class="font-black text-2xl tracking-tighter text-violet-600 dark:text-violet-400 font-headline">Aether Finance</h1>
+        </div>
+        <button id="mobile-menu-btn" class="p-2 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+
+    <!-- Mobile Navigation Items -->
+    <div class="grid grid-cols-5 gap-4 p-4">
+        <!-- Overview -->
+        <a class="mobile-nav-item flex flex-col items-center gap-2 text-primary" data-page="overview" href="#">
+            <span class="material-symbols-outlined">dashboard</span>
+            <span class="text-xs">Overview</span>
+        </a>
+
+        <!-- Transactions -->
+        <a class="mobile-nav-item flex flex-col items-center gap-2 text-on-surface-variant" data-page="transactions" href="#">
+            <span class="material-symbols-outlined">receipt_long</span>
+            <span class="text-xs">Transactions</span>
+        </a>
+
+        <!-- Budgets -->
+        <a class="mobile-nav-item flex flex-col items-center gap-2 text-on-surface-variant" data-page="budgets" href="#">
+            <span class="material-symbols-outlined">account_balance_wallet</span>
+            <span class="text-xs">Budgets</span>
+        </a>
+
+        <!-- Investments -->
+        <a class="mobile-nav-item flex flex-col items-center gap-2 text-on-surface-variant" data-page="investments" href="#">
+            <span class="material-symbols-outlined">show_chart</span>
+            <span class="text-xs">Investments</span>
+        </a>
+
+        <!-- Plans -->
+        <a class="mobile-nav-item flex flex-col items-center gap-2 bg-surface-container-highest text-primary" data-page="plans" href="#">
+            <span class="material-symbols-outlined">workspace_premium</span>
+            <span class="text-xs">Plans</span>
+        </a>
+    </div>
+</nav>

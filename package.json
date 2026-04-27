@@ -1,0 +1,22 @@
+{
+  "name": "aether-finance",
+  "version": "1.0.0",
+  "description": "Aether Finance - Premium Wealth Dashboard",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 3000",
+    "dev": "python -m http.server 3000",
+    "build": "echo 'Build complete - static files ready'"
+  },
+  "keywords": [
+    "finance",
+    "dashboard",
+    "wealth",
+    "portfolio",
+    "aether"
+  ],
+  "author": "Aether Finance Team",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}
